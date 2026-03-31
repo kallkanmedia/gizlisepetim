@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gizli Sepetim | Zarafetin Gizli Adresi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        rose: {
+                            50: '#fdf2f4',
+                            100: '#fce7eb',
+                            200: '#fbcfe4',
+                            300: '#f9a8c9',
+                            400: '#f472a9',
+                            500: '#ec4899',
+                            600: '#db2777',
+                            800: '#9d174d',
+                            900: '#831843',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.8s ease-out',
+                        'slide-up': 'slideUp 0.8s ease-out',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(30px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .soft-shadow {
+            box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.08);
+        }
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.15);
+        }
+        .image-hover-zoom {
+            overflow: hidden;
+        }
+        .image-hover-zoom img {
+            transition: transform 0.6s ease;
+        }
+        .image-hover-zoom:hover img {
+            transform: scale(1.05);
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+        }
+    </style>
+</head>
+<body class="font-sans text-stone-800 bg-stone-50 antialiased">
+
+    <!-- Sticky Header -->
+    <header id="header" class="fixed w-full top-0 z-50 transition-all duration-300 bg-white/90 backdrop-blur-md border-b border-rose-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 lg:h-20">
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="lg:hidden p-2 hover:bg-rose-50 rounded-full transition-colors">
+                    <i data-lucide="menu" class="w-6 h-6 text-stone-700"></i>
+                </button>
+
+                <!-- Logo -->
+                <a href="index.html" class="flex flex-col items-center lg:items-start">
+                    <span class="font-serif text-2xl lg:text-3xl font-semibold text-rose-900 tracking-wide">Gizli Sepetim</span>
+                    <span class="text-[10px] lg:text-xs text-stone-500 tracking-[0.2em] uppercase mt-0.5">Zarafetin Gizli Adresi</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex space-x-8">
+                    <a href="index.html" class="text-stone-700 hover:text-rose-600 font-medium transition-colors text-sm tracking-wide">Ana Sayfa</a>
+                    <a href="#koleksiyonlar" class="text-stone-700 hover:text-rose-600 font-medium transition-colors text-sm tracking-wide">Koleksiyonlar</a>
+                    <a href="#yeni-gelenler" class="text-stone-700 hover:text-rose-600 font-medium transition-colors text-sm tracking-wide">Yeni Gelenler</a>
+                    <a href="#cok-satanlar" class="text-stone-700 hover:text-rose-600 font-medium transition-colors text-sm tracking-wide">Çok Satanlar</a>
+                    <a href="about.html" class="text-stone-700 hover:text-rose-600 font-medium transition-colors text-sm tracking-wide">Hakkımızda</a>
+                    <a href="#iletisim" class="text-stone-700 hover:text-rose-600 font-medium transition-colors text-sm tracking-wide">İletişim</a>
+                </nav>
+
+                <!-- Icons -->
+                <div class="flex items-center space-x-3 lg:space-x-5">
+                    <button class="p-2 hover:bg-rose-50 rounded-full transition-colors relative">
+                        <i data-lucide="heart" class="w-5 h-5 lg:w-6 lg:h-6 text-stone-700"></i>
+                        <span id="fav-count" class="absolute top-0 right-0 bg-rose-500 text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full hidden">0</span>
+                    </button>
+                    <button class="p-2 hover:bg-rose-50 rounded-full transition-colors">
+                        <i data-lucide="user" class="w-5 h-5 lg:w-6 lg:h-6 text-stone-700"></i>
+                    </button>
+                    <button class="p-2 hover:bg-rose-50 rounded-full transition-colors relative" onclick="toggleCart()">
+                        <i data-lucide="shopping-bag" class="w-5 h-5 lg:w-6 lg:h-6 text-stone-700"></i>
+                        <span id="cart-count" class="absolute top-0 right-0 bg-rose-500 text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full">2</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-rose-100 absolute w-full">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="index.html" class="block px-3 py-3 text-stone-700 hover:bg-rose-50 rounded-lg font-medium">Ana Sayfa</a>
+                <a href="#koleksiyonlar" class="block px-3 py-3 text-stone-700 hover:bg-rose-50 rounded-lg font-medium">Koleksiyonlar</a>
+                <a href="#yeni-gelenler" class="block px-3 py-3 text-stone-700 hover:bg-rose-50 rounded-lg font-medium">Yeni Gelenler</a>
+                <a href="#cok-satanlar" class="block px-3 py-3 text-stone-700 hover:bg-rose-50 rounded-lg font-medium">Çok Satanlar</a>
+                <a href="about.html" class="block px-3 py-3 text-stone-700 hover:bg-rose-50 rounded-lg font-medium">Hakkımızda</a>
+                <a href="#iletisim" class="block px-3 py-3 text-stone-700 hover:bg-rose-50 rounded-lg font-medium">İletişim</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen min-h-[600px] flex items-center overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://static.photos/minimal/1200x630/42" alt="Hero Background" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-rose-50/95 via-rose-50/80 to-transparent"></div>
+        </div>
+
+        <!-- Content -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-20">
+            <div class="max-w-2xl animate-slide-up">
+                <span class="inline-block px-4 py-1.5 bg-rose-100 text-rose-800 text-xs font-semibold tracking-widest uppercase rounded-full mb-6">Yeni Sezon 2024</span>
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-7xl font-medium text-stone-800 leading-tight mb-6">
+                    Kendini Özel Hissetmenin <span class="text-rose-600 italic">En Zarif Hali</span>
+                </h1>
+                <p class="text-lg sm:text-xl text-stone-600 mb-8 leading-relaxed max-w-lg">
+                    Gizli Sepetim ile konfor, zarafet ve özgüven bir arada. Her anınıza özel, her detayı düşünülmüş koleksiyonlar.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#koleksiyonlar" class="inline-flex items-center justify-center px-8 py-4 bg-rose-600 text-white font-medium rounded-full hover:bg-rose-700 transition-all hover:shadow-lg hover:shadow-rose-200 transform hover:-translate-y-0.5">
+                        Alışverişe Başla
+                        <i data-lucide="arrow-right" class="ml-2 w-5 h-5"></i>
+                    </a>
+                    <a href="about.html" class="inline-flex items-center justify-center px-8 py-4 bg-white text-stone-700 border border-stone-200 font-medium rounded-full hover:bg-stone-50 transition-all">
+                        Hikayemizi Keşfet
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-float hidden sm:block">
+            <div class="w-6 h-10 border-2 border-rose-300 rounded-full flex justify-center p-1">
+                <div class="w-1 h-2 bg-rose-400 rounded-full animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="koleksiyonlar" class="py-16 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 lg:mb-16">
+                <h2 class="font-serif text-3xl lg:text-4xl font-medium text-stone-800 mb-4">Koleksiyonlarımız</h2>
+                <div class="w-16 h-0.5 gold-gradient mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-5 gap-4 lg:gap-6">
+                <!-- Category 1 -->
+                <a href="#" class="group block">
+                    <div class="relative aspect-[3/4] rounded-2xl overflow-hidden mb-3 soft-shadow image-hover-zoom">
+                        <img src="https://static.photos/beige/640x360/1" alt="Sütyen" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-4 left-0 right-0 text-center transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                            <span class="inline-block px-4 py-2 bg-white/90 backdrop-blur text-stone-800 text-sm font-medium rounded-full">Keşfet</span>
+                        </div>
+                    </div>
+                    <h3 class="text-center font-serif text-lg text-stone-800 group-hover:text-rose-600 transition-colors">Sütyen</h3>
+                </a>
+
+                <!-- Category 2 -->
+                <a href="#" class="group block">
+                    <div class="relative aspect-[3/4] rounded-2xl overflow-hidden mb-3 soft-shadow image-hover-zoom">
+                        <img src="https://static.photos/white/640x360/2" alt="Takım" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-4 left-0 right-0 text-center transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                            <span class="inline-block px-4 py-2 bg-white/90 backdrop-blur text-stone-800 text-sm font-medium rounded-full">Keşfet</span>
+                        </div>
+                    </div>
+                    <h3 class="text-center font-serif text-lg text-stone-800 group-hover:text-rose-600 transition-colors">Takım</h3>
+                </a>
+
+                <!-- Category 3 -->
+                <a href="#" class="group block">
+                    <div class="relative aspect-[3/4] rounded-2xl overflow-hidden mb-3 soft-shadow image-hover-zoom">
+                        <img src="https://static.photos/minimal/640x360/3" alt="Gecelik" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-4 left-0 right-0 text-center transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                            <span class="inline-block px-4 py-2 bg-white/90 backdrop-blur text-stone-800 text-sm font-medium rounded-full">Keşfet</span>
+                        </div>
+                    </div>
+                    <h3 class="text-center font-serif text-lg text-stone-800 group-hover:text-rose-600 transition-colors">Gecelik</h3>
+                </a>
+
+                <!-- Category 4 -->
+                <a href="#" class="group block">
+                    <div class="relative aspect-[3/4] rounded-2xl overflow-hidden mb-3 soft-shadow image-hover-zoom">
+                        <img src="https://static.photos/nude/640x360/4" alt="Body" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-4 left-0 right-0 text-center transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                            <span class="inline-block px-4 py-2 bg-white/90 backdrop-blur text-stone-800 text-sm font-medium rounded-full">Keşfet</span>
+                        </div>
+                    </div>
+                    <h3 class="text-center font-serif text-lg text-stone-800 group-hover:text-rose-600 transition-colors">Body</h3>
+                </a>
+
+                <!-- Category 5 -->
+                <a href="#" class="group block col-span-2 lg:col-span-1">
+                    <div class="relative aspect-[3/4] rounded-2xl overflow-hidden mb-3 soft-shadow image-hover-zoom">
+                        <img src="https://static.photos/fashion/640x360/5" alt="Aksesuar" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-4 left-0 right-0 text-center transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                            <span class="inline-block px-4 py-2 bg-white/90 backdrop-blur text-stone-800 text-sm font-medium rounded-full">Keşfet</span>
+                        </div>
+                    </div>
+                    <h3 class="text-center font-serif text-lg text-stone-800 group-hover:text-rose-600 transition-colors">Aksesuar</h3>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section id="yeni-gelenler" class="py-16 lg:py-24 bg-stone-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row justify-between items-center mb-12">
+                <div class="text-center sm:text-left mb-6 sm:mb-0">
+                    <h2 class="font-serif text-3xl lg:text-4xl font-medium text-stone-800 mb-2">Öne Çıkanlar</h2>
+                    <p class="text-stone-500">Bu haftanın en çok beğenilen parçaları</p>
+                </div>
+                <a href="#" class="inline-flex items-center text-rose-600 font-medium hover:text-rose-700 transition-colors">
+                    Tümünü Gör
+                    <i data-lucide="chevron-right" class="ml-1 w-4 h-4"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-8">
+                <!-- Product 1 -->
+                <div class="group bg-white rounded-2xl overflow-hidden soft-shadow hover-lift">
+                    <div class="relative aspect-[3/4] overflow-hidden">
+                        <img src="https://static.photos/beige/640x360/10" alt="Dantel Sütyen" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <div class="absolute top-3 left-3">
+                            <span class="px-3 py-1 bg-rose-500 text-white text-xs font-medium rounded-full">Yeni</span>
+                        </div>
+                        <button class="absolute top-3 right-3 p-2 bg-white/90 backdrop-blur rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-rose-50" onclick="toggleFavorite(this)">
+                            <i data-lucide="heart" class="w-4 h-4 text-stone-600"></i>
+                        </button>
+                        <button class="absolute bottom-0 left-0 right-0 bg-stone-900 text-white py-3 text-sm font-medium translate-y-full group-hover:translate-y-0 transition-transform duration-300" onclick="addToCart()">
+                            Sepete Ekle
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-medium text-stone-800 mb-1 line-clamp-1">Senorita Dantel Sütyen</h3>
+                        <p class="text-sm text-stone-500 mb-2">Bej / Siyah</p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-serif text-lg font-semibold text-rose-600">849 ₺</span>
+                            <div class="flex items-center text-amber-400 text-xs">
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                <span class="ml-1 text-stone-600">4.9</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="group bg-white rounded-2xl overflow-hidden soft-shadow hover-lift">
+                    <div class="relative aspect-[3/4] overflow-hidden">
+                        <img src="https://static.photos/white/640x360/11" alt="İpek Gecelik" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <div class="absolute top-3 left-3">
+                            <span class="px-3 py-1 bg-stone-800 text-white text-xs font-medium rounded-full">Çok Satan</span>
+                        </div>
+                        <button class="absolute top-3 right-3 p-2 bg-white/90 backdrop-blur rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-rose-50" onclick="toggleFavorite(this)">
+                            <i data-lucide="heart" class="w-4 h-4 text-stone-600"></i>
+                        </button>
+                        <button class="absolute bottom-0 left-0 right-0 bg-stone-900 text-white py-3 text-sm font-medium translate-y-full group-hover:translate-y-0 transition-transform duration-300" onclick="addToCart()">
+                            Sepete Ekle
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-medium text-stone-800 mb-1 line-clamp-1">Luna İpek Gecelik</h3>
+                        <p class="text-sm text-stone-500 mb-2">Beyaz</p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-serif text-lg font-semibold text-rose-600">1.299 ₺</span>
+                            <div class="flex items-center text-amber-400 text-xs">
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                <span class="ml-1 text-stone-600">5.0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="group bg-white rounded-2xl overflow-hidden soft-shadow hover-lift">
+                    <div class="relative aspect-[3/4] overflow-hidden">
+                        <img src="https://static.photos/nude/640x360/12" alt="Body Takım" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <button class="absolute top-3 right-3 p-2 bg-white/90 backdrop-blur rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-rose-50" onclick="toggleFavorite(this)">
+                            <i data-lucide="heart" class="w-4 h-4 text-stone-600"></i>
+                        </button>
+                        <button class="absolute bottom-0 left-0 right-0 bg-stone-900 text-white py-3 text-sm font-medium translate-y-full group-hover:translate-y-0 transition-transform duration-300" onclick="addToCart()">
+                            Sepete Ekle
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-medium text-stone-800 mb-1 line-clamp-1">Aura Dantel Body</h3>
+                        <p class="text-sm text-stone-500 mb-2">Nude / Altın</p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-serif text-lg font-semibold text-rose-600">999 ₺</span>
+                            <div class="flex items-center text-amber-400 text-xs">
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                <span class="ml-1 text-stone-600">4.8</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="group bg-white rounded-2xl overflow-hidden soft-shadow hover-lift">
+                    <div class="relative aspect-[3/4] overflow-hidden">
+                        <img src="https://static.photos/minimal/640x360/13" alt="Bralet" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <div class="absolute top-3 left-3">
+                            <span class="px-3 py-1 bg-amber-500 text-white text-xs font-medium rounded-full">İndirim</span>
+                        </div>
+                        <button class="absolute top-3 right-3 p-2 bg-white/90 backdrop-blur rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-rose-50" onclick="toggleFavorite(this)">
+                            <i data-lucide="heart" class="w-4 h-4 text-stone-600"></i>
+                        </button>
+                        <button class="absolute bottom-0 left-0 right-0 bg-stone-900 text-white py-3 text-sm font-medium translate-y-full group-hover:translate-y-0 transition-transform duration-300" onclick="addToCart()">
+                            Sepete Ekle
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-medium text-stone-800 mb-1 line-clamp-1">Ella Bralet Takım</h3>
+                        <p class="text-sm text-stone-500 mb-2">Pudra</p>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="font-serif text-lg font-semibold text-rose-600">649 ₺</span>
+                                <span class="text-sm text-stone-400 line-through ml-2">899 ₺</span>
+                            </div>
+                            <div class="flex items-center text-amber-400 text-xs">
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                <span class="ml-1 text-stone-600">4.7</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center lg:hidden">
+                <a href="product.html" class="inline-block w-full max-w-md px-8 py-4 border border-stone-300 text-stone-700 font-medium rounded-full hover:bg-stone-50 transition-colors">
+                    Tüm Ürünleri Gör
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Section -->
+    <section class="py-16 bg-white border-y border-rose-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+                <div class="text-center group">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-rose-50 rounded-full flex items-center justify-center group-hover:bg-rose-100 transition-colors">
+                        <i data-lucide="package" class="w-7 h-7 text-rose-600"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-medium text-stone-800 mb-2">Gizli Paketleme</h3>
+                    <p class="text-sm text-stone-500">Tamamen gizli ve özel paketleme ile teslimat</p>
+                </div>
+
+                <div class="text-center group">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-rose-50 rounded-full flex items-center justify-center group-hover:bg-rose-100 transition-colors">
+                        <i data-lucide="gem" class="w-7 h-7 text-rose-600"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-medium text-stone-800 mb-2">Premium Kalite</h3>
+                    <p class="text-sm text-stone-500">En iyi kumaşlar ve işçilik garantisi</p>
+                </div>
+
+                <div class="text-center group">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-rose-50 rounded-full flex items-center justify-center group-hover:bg-rose-100 transition-colors">
+                        <i data-lucide="truck" class="w-7 h-7 text-rose-600"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-medium text-stone-800 mb-2">Hızlı Teslimat</h3>
+                    <p class="text-sm text-stone-500">24 saat içinde kargo, 2-3 günde teslimat</p>
+                </div>
+
+                <div class="text-center group">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-rose-50 rounded-full flex items-center justify-center group-hover:bg-rose-100 transition-colors">
+                        <i data-lucide="refresh-cw" class="w-7 h-7 text-rose-600"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-medium text-stone-800 mb-2">Kolay İade</h3>
+                    <p class="text-sm text-stone-500">14 gün içinde koşulsuz iade garantisi</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instagram Section -->
+    <section class="py-16 lg:py-24 bg-stone-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="font-serif text-3xl lg:text-4xl font-medium text-stone-800 mb-4">@gizli_sepetim</h2>
+                <p class="text-stone-500 max-w-2xl mx-auto">Bizi Instagram'da takip edin, yeni koleksiyonları ilk siz keşfedin ve özel kampanyalardan haberdar olun.</p>
+            </div>
+
+            <div class="grid grid-cols-3 lg:grid-cols-6 gap-2 lg:gap-4 mb-8">
+                <a href="#" class="aspect-square overflow-hidden rounded-lg hover:opacity-90 transition-opacity">
+                    <img src="https://static.photos/fashion/320x240/20" alt="Instagram" class="w-full h-full object-cover">
+                </a>
+                <a href="#" class="aspect-square overflow-hidden rounded-lg hover:opacity-90 transition-opacity">
+                    <img src="https://static.photos/minimal/320x240/21" alt="Instagram" class="w-full h-full object-cover">
+                </a>
+                <a href="#" class="aspect-square overflow-hidden rounded-lg hover:opacity-90 transition-opacity">
+                    <img src="https://static.photos/beige/320x240/22" alt="Instagram" class="w-full h-full object-cover">
+                </a>
+                <a href="#" class="aspect-square overflow-hidden rounded-lg hover:opacity-90 transition-opacity hidden lg:block">
+                    <img src="https://static.photos/white/320x240/23" alt="Instagram" class="w-full h-full object-cover">
+                </a>
+                <a href="#" class="aspect-square overflow-hidden rounded-lg hover:opacity-90 transition-opacity hidden lg:block">
+                    <img src="https://static.photos/nude/320x240/24" alt="Instagram" class="w-full h-full object-cover">
+                </a>
+                <a href="#" class="aspect-square overflow-hidden rounded-lg hover:opacity-90 transition-opacity hidden lg:block">
+                    <img src="https://static.photos/fashion/320x240/25" alt="Instagram" class="w-full h-full object-cover">
+                </a>
+            </div>
+
+            <div class="text-center">
+                <a href="https://instagram.com" target="_blank" class="inline-flex items-center px-8 py-4 bg-gradient-to-r from-purple-500 via-pink-500 to-orange-400 text-white font-medium rounded-full hover:shadow-lg hover:shadow-pink-200 transition-all transform hover:-translate-y-0.5">
+                    <i data-lucide="instagram" class="mr-2 w-5 h-5"></i>
+                    Bizi Takip Et
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="py-16 lg:py-24 bg-rose-50 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-1 gold-gradient"></div>
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <div class="w-16 h-16 mx-auto mb-6 bg-white rounded-full flex items-center justify-center soft-shadow">
+                <i data-lucide="mail" class="w-8 h-8 text-rose-600"></i>
+            </div>
+            <h2 class="font-serif text-3xl lg:text-4xl font-medium text-stone-800 mb-4">İlk Alışverişine Özel İndirim Kazan</h2>
+            <p class="text-stone-600 mb-8">E-posta adresini bırak, yeni koleksiyonlardan ve %15 hoş geldin indiriminden ilk sen haberdar ol.</p>
+            
+            <form class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto" onsubmit="event.preventDefault(); alert('Teşekkürler! İndirim kodunuz e-postanıza gönderildi.');">
+                <input type="email" placeholder="E-posta adresiniz" required class="flex-1 px-6 py-4 rounded-full border border-rose-200 focus:outline-none focus:border-rose-400 focus:ring-2 focus:ring-rose-100 text-stone-700 placeholder-stone-400">
+                <button type="submit" class="px-8 py-4 bg-rose-600 text-white font-medium rounded-full hover:bg-rose-700 transition-all hover:shadow-lg hover:shadow-rose-200 whitespace-nowrap">
+                    Kaydol
+                </button>
+            </form>
+            <p class="text-xs text-stone-500 mt-4">Gizliliğinize önem veriyoruz. Spam yapmıyoruz.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-stone-300 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 mb-12">
+                <!-- Brand -->
+                <div class="col-span-2 lg:col-span-1">
+                    <h3 class="font-serif text-2xl text-white mb-4">Gizli Sepetim</h3>
+                    <p class="text-sm leading-relaxed mb-6">Zarafetin gizli adresi. Her kadının kendini özel hissetmesi gerektiğine inanıyoruz.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-stone-800 rounded-full flex items-center justify-center hover:bg-rose-600 transition-colors">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-stone-800 rounded-full flex items-center justify-center hover:bg-rose-600 transition-colors">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-stone-800 rounded-full flex items-center justify-center hover:bg-rose-600 transition-colors">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-medium mb-4">Hızlı Linkler</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="index.html" class="hover:text-rose-400 transition-colors">Ana Sayfa</a></li>
+                        <li><a href="#koleksiyonlar" class="hover:text-rose-400 transition-colors">Koleksiyonlar</a></li>
+                        <li><a href="#yeni-gelenler" class="hover:text-rose-400 transition-colors">Yeni Gelenler</a></li>
+                        <li><a href="#cok-satanlar" class="hover:text-rose-400 transition-colors">Çok Satanlar</a></li>
+                        <li><a href="about.html" class="hover:text-rose-400 transition-colors">Hakkımızda</a></li>
+                    </ul>
+                </div>
+
+                <!-- Customer Service -->
+                <div>
+                    <h4 class="text-white font-medium mb-4">Müşteri Hizmetleri</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-rose-400 transition-colors">Sipariş Takibi</a></li>
+                        <li><a href="#" class="hover:text-rose-400 transition-colors">İade Politikası</a></li>
+                        <li><a href="#" class="hover:text-rose-400 transition-colors">Gizlilik Politikası</a></li>
+                        <li><a href="#" class="hover:text-rose-400 transition-colors">Kargo Bilgileri</a></li>
+                        <li><a href="#iletisim" class="hover:text-rose-400 transition-colors">İletişim</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div id="iletisim">
+                    <h4 class="text-white font-medium mb-4">İletişim</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start">
+                            <i data-lucide="map-pin" class="w-4 h-4 mt-0.5 mr-2 text-rose-400"></i>
+                            <span>Ataşehir, İstanbul</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-lucide="phone" class="w-4 h-4 mr-2 text-rose-400"></i>
+                            <span>0850 123 45 67</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-lucide="mail" class="w-4 h-4 mr-2 text-rose-400"></i>
+                            <span>hello@gizlisepetim.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-stone-800 pt-8 flex flex-col lg:flex-row justify-between items-center">
+                <p class="text-xs text-stone-500 mb-4 lg:mb-0">© 2024 Gizli Sepetim. Tüm hakları saklıdır.</p>
+                <div class="flex items-center space-x-4">
+                    <i data-lucide="credit-card" class="w-6 h-6 text-stone-600"></i>
+                    <i data-lucide="shield-check" class="w-6 h-6 text-stone-600"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/905001234567" target="_blank" class="fixed bottom-6 right-6 w-14 h-14 bg-green-500 text-white rounded-full flex items-center justify-center shadow-lg hover:shadow-xl hover:scale-110 transition-all z-40">
+        <i data-lucide="message-circle" class="w-7 h-7 fill-current"></i>
+    </a>
+
+    <!-- Cart Drawer (Hidden by default) -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="toggleCart()"></div>
+        <div class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl transform transition-transform translate-x-full" id="cart-panel">
+            <div class="flex flex-col h-full">
+                <div class="flex items-center justify-between p-6 border-b border-rose-100">
+                    <h2 class="font-serif text-xl font-semibold text-stone-800">Sepetim (2)</h2>
+                    <button onclick="toggleCart()" class="p-2 hover:bg-rose-50 rounded-full transition-colors">
+                        <i data-lucide="x" class="w-6 h-6 text-stone-600"></i>
+                    </button>
+                </div>
+                <div class="flex-1 overflow-y-auto p-6 space-y-6">
+                    <!-- Cart Item 1 -->
+                    <div class="flex gap-4">
+                        <img src="https://static.photos/beige/320x240/10" class="w-20 h-24 object-cover rounded-lg">
+                        <div class="flex-1">
+                            <h3 class="font-medium text-stone-800 text-sm">Senorita Dantel Sütyen</h3>
+                            <p class="text-xs text-stone-500 mt-1">Bej / 75B</p>
+                            <div class="flex items-center justify-between mt-2">
+                                <span class="font-semibold text-rose-600">849 ₺</span>
+                                <button class="text-xs text-stone-400 hover:text-red-500 transition-colors">Kaldır</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Cart Item 2 -->
+                    <div class="flex gap-4">
+                        <img src="https://static.photos/white/320x240/11" class="w-20 h-24 object-cover rounded-lg">
+                        <div class="flex-1">
+                            <h3 class="font-medium text-stone-800 text-sm">Luna İpek Gecelik</h3>
+                            <p class="text-xs text-stone-500 mt-1">Beyaz / M</p>
+                            <div class="flex items-center justify-between mt-2">
+                                <span class="font-semibold text-rose-600">1.299 ₺</span>
+                                <button class="text-xs text-stone-400 hover:text-red-500 transition-colors">Kaldır</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6 border-t border-rose-100 bg-stone-50">
+                    <div class="space-y-2 mb-4">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-stone-600">Ara Toplam</span>
+                            <span class="font-medium">2.148 ₺</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-stone-600">Kargo</span>
+                            <span class="text-green-600">Ücretsiz</span>
+                        </div>
+                        <div class="flex justify-between text-base font-semibold pt-2 border-t border-rose-200">
+                            <span>Toplam</span>
+                            <span class="text-rose-600">2.148 ₺</span>
+                        </div>
+                    </div>
+                    <button class="w-full py-4 bg-rose-600 text-white font-medium rounded-full hover:bg-rose-700 transition-colors">
+                        Ödemeye Geç
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

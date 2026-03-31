@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senorita Dantel Sütyen - Gizli Sepetim</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        rose: {
+                            50: '#fdf2f4',
+                            100: '#fce7eb',
+                            200: '#fbcfe4',
+                            300: '#f9a8c9',
+                            400: '#f472a9',
+                            500: '#ec4899',
+                            600: '#db2777',
+                            800: '#9d174d',
+                            900: '#831843',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+        }
+        .soft-shadow {
+            box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.08);
+        }
+        .image-thumb.active {
+            border-color: #db2777;
+            opacity: 1;
+        }
+        input[type="radio"]:checked + label {
+            background-color: #db2777;
+            color: white;
+            border-color: #db2777;
+        }
+        .color-radio:checked + label {
+            ring-width: 2px;
+            ring-offset-width: 2px;
+            --tw-ring-color: #db2777;
+        }
+    </style>
+</head>
+<body class="font-sans text-stone-800 bg-stone-50">
+
+    <!-- Sticky Header -->
+    <header class="fixed w-full top-0 z-50 bg-white/90 backdrop-blur-md border-b border-rose-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 lg:h-20">
+                <a href="index.html" class="flex flex-col items-center">
+                    <span class="font-serif text-2xl font-semibold text-rose-900 tracking-wide">Gizli Sepetim</span>
+                </a>
+                <button onclick="history.back()" class="p-2 hover:bg-rose-50 rounded-full transition-colors">
+                    <i data-lucide="arrow-left" class="w-6 h-6 text-stone-700"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Product Section -->
+    <main class="pt-20 lg:pt-24 pb-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Breadcrumb -->
+            <nav class="flex items-center text-sm text-stone-500 mb-6 lg:mb-8">
+                <a href="index.html" class="hover:text-rose-600 transition-colors">Ana Sayfa</a>
+                <i data-lucide="chevron-right" class="w-4 h-4 mx-2"></i>
+                <a href="#" class="hover:text-rose-600 transition-colors">Sütyen</a>
+                <i data-lucide="chevron-right" class="w-4 h-4 mx-2"></i>
+                <span class="text-stone-800">Senorita Dantel Sütyen</span>
+            </nav>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+                <!-- Image Gallery -->
+                <div class="space-y-4">
+                    <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-stone-100 relative">
+                        <img id="main-image" src="https://static.photos/beige/640x360/10" alt="Senorita Dantel Sütyen" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="px-3 py-1 bg-rose-500 text-white text-xs font-medium rounded-full">Yeni</span>
+                            <span class="px-3 py-1 bg-white/90 backdrop-blur text-stone-800 text-xs font-medium rounded-full flex items-center">
+                                <i data-lucide="package" class="w-3 h-3 mr-1"></i>
+                                Gizli Paketleme
+                            </span>
+                        </div>
+                        <button class="absolute top-4 right-4 p-2 bg-white/90 backdrop-blur rounded-full hover:bg-rose-50 transition-colors">
+                            <i data-lucide="heart" class="w-5 h-5 text-stone-600"></i>
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-4 gap-2 lg:gap-4">
+                        <button onclick="changeImage(this, 'https://static.photos/beige/640x360/10')" class="image-thumb active aspect-square rounded-lg overflow-hidden border-2 border-transparent opacity-70 hover:opacity-100 transition-all">
+                            <img src="https://static.photos/beige/640x360/10" class="w-full h-full object-cover">
+                        </button>
+                        <button onclick="changeImage(this, 'https://static.photos/beige/640x360/31')" class="image-thumb aspect-square rounded-lg overflow-hidden border-2 border-transparent opacity-70 hover:opacity-100 transition-all">
+                            <img src="https://static.photos/beige/640x360/31" class="w-full h-full object-cover">
+                        </button>
+                        <button onclick="changeImage(this, 'https://static.photos/beige/640x360/32')" class="image-thumb aspect-square rounded-lg overflow-hidden border-2 border-transparent opacity-70 hover:opacity-100 transition-all">
+                            <img src="https://static.photos/beige/640x360/32" class="w-full h-full object-cover">
+                        </button>
+                        <button onclick="changeImage(this, 'https://static.photos/beige/640x360/33')" class="image-thumb aspect-square rounded-lg overflow-hidden border-2 border-transparent opacity-70 hover:opacity-100 transition-all">
+                            <img src="https://static.photos/beige/640x360/33" class="w-full h-full object-cover">
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product Info -->
+                <div class="lg:sticky lg:top-28 lg:h-fit">
+                    <div class="mb-6">
+                        <h1 class="font-serif text-2xl lg:text-3xl font-medium text-stone-800 mb-2">Senorita Dantel Sütyen</h1>
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="font-serif text-2xl text-rose-600 font-semibold">849 ₺</span>
+                            <div class="flex items-center text-amber-400 text-sm">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <span class="ml-2 text-stone-600">(128 yorum)</span>
+                            </div>
+                        </div>
+                        <p class="text-stone-600 leading-relaxed">
+                            Fransız danteli detayları ve zarif kesimiyle özel anlarınıza eşlik edecek şık bir seçim. İpek dokulu kumaşı ve nefes alabilir yapısıyla gün boyu konfor sunar.
+                        </p>
+                    </div>
+
+                    <!-- Colors -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-stone-700 mb-3">Renk: <span id="selected-color" class="text-stone-900">Bej</span></label>
+                        <div class="flex gap-3">
+                            <div class="relative">
+                                <input type="radio" name="color" id="color-bej" value="Bej" class="color-radio sr-only" checked onchange="updateColor(this)">
+                                <label for="color-bej" class="w-10 h-10 rounded-full bg-[#E8D4C4] cursor-pointer block border-2 border-transparent hover:scale-110 transition-transform shadow-sm" title="Bej"></label>
+                            </div>
+                            <div class="relative">
+                                <input type="radio" name="color" id="color-siyah" value="Siyah" class="color-radio sr-only" onchange="updateColor(this)">
+                                <label for="color-siyah" class="w-10 h-10 rounded-full bg-stone-900 cursor-pointer block border-2 border-transparent hover:scale-110 transition-transform shadow-sm" title="Siyah"></label>
+                            </div>
+                            <div class="relative">
+                                <input type="radio" name="color" id="color-beyaz" value="Beyaz" class="color-radio sr-only" onchange="updateColor(this)">
+                                <label for="color-beyaz" class="w-10 h-10 rounded-full bg-white cursor-pointer block border-2 border-stone-300 hover:scale-110 transition-transform shadow-sm" title="Beyaz"></label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sizes -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-stone-700 mb-3">Beden</label>
+                        <div class="grid grid-cols-4 gap-2">
+                            <div>
+                                <input type="radio" name="size" id="size-70b" class="sr-only">
+                                <label for="size-70b" class="flex items-center justify-center py-3 border border-stone-200 rounded-lg cursor-pointer text-sm font-medium text-stone-700 hover:border-rose-300 transition-all">70B</label>
+                            </div>
+                            <div>
+                                <input type="radio" name="size" id="size-75b" class="sr-only">
+                                <label for="size-75b" class="flex items-center justify-center py-3 border border-stone-200 rounded-lg cursor-pointer text-sm font-medium text-stone-700 hover:border-rose-300 transition-all">75B</label>
+                            </div>
+                            <div>
+                                <input type="radio" name="size" id="size-80b" class="sr-only">
+                                <label for="size-80b" class="flex items-center justify-center py-3 border border-stone-200 rounded-lg cursor-pointer text-sm font-medium text-stone-700 hover:border-rose-300 transition-all">80B</label>
+                            </div>
+                            <div>
+                                <input type="radio" name="size" id="size-85b" class="sr-only">
+                                <label for="size-85b" class="flex items-center justify-center py-3 border border-stone-200 rounded-lg cursor-pointer text-sm font-medium text-stone-700 hover:border-rose-300 transition-all">85B</label>
+                            </div>
+                            <div>
+                                <input type="radio" name="size" id="size-70c" class="sr-only">
+                                <label for="size-70c" class="flex items-center justify-center py-3 border border-stone-200 rounded-lg cursor-pointer text-sm font-medium text-stone-700 hover:border-rose-300 transition-all">70C</label>
+                            </div>
+                            <div>
+                                <input type="radio" name="size" id="size-75c" class="sr-only">
+                                <label for="size-75c" class="flex items-center justify-center py-3 border border-stone-200 rounded-lg cursor-pointer text-sm font-medium text-stone-700 hover:border-rose-300 transition-all">75C</label>
+                            </div>
+                            <div>
+                                <input type="radio" name="size" id="size-80c" class="sr-only">
+                                <label for="size-80c" class="flex items-center justify-center py-3 border border-stone-200 rounded-lg cursor-pointer text-sm font-medium text-stone-700 hover:border-rose-300 transition-all">80C</label>
+                            </div>
+                            <div>
+                                <input type="radio" name="size" id="size-85c" class="sr-only">
+                                <label for="size-85c" class="flex items-center justify-center py-3 border border-stone-200 rounded-lg cursor-pointer text-sm font-medium text-stone-700 hover:border-rose-300 transition-all">85C</label>
+                            </div>
+                        </div>
+                        <button class="text-sm text-rose-600 hover:text-rose-700 mt-2 underline">Beden Rehberi</button>
+                    </div>
+
+                    <!-- Add to Cart -->
+                    <div class="flex gap-4 mb-6">
+                        <div class="flex items-center border border-stone-200 rounded-full">
+                            <button onclick="updateQuantity(-1)" class="px-4 py-3 text-stone-600 hover:text-rose-600 transition-colors">
+                                <i data-lucide="minus" class="w-4 h-4"></i>
+                            </button>
+                            <span id="quantity" class="w-12 text-center font-medium">1</span>
+                            <button onclick="updateQuantity(1)" class="px-4 py-3 text-stone-600 hover:text-rose-600 transition-colors">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                        <button onclick="addToCart()" class="flex-1 bg-rose-600 text-white font-medium py-3 px-8 rounded-full hover:bg-rose-700 transition-all hover:shadow-lg hover:shadow-rose-200 flex items-center justify-center gap-2">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                            Sepete Ekle
+                        </button>
+                    </div>
+
+                    <!-- Trust Badges -->
+                    <div class="flex flex-wrap gap-3 mb-8">
+                        <div class="flex items-center gap-2 px-3 py-2 bg-rose-50 rounded-full text-xs text-rose-700">
+                            <i data-lucide="package" class="w-4 h-4"></i>
+                            <span>Gizli Paketleme</span>
+                        </div>
+                        <div class="flex items-center gap-2 px-3 py-2 bg-stone-100 rounded-full text-xs text-stone-600">
+                            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                            <span>14 Gün İade</span>
+                        </div>
+                        <div class="flex items-center gap-2 px-3 py-2 bg-stone-100 rounded-full text-xs text-stone-600">
+                            <i data-lucide="truck" class="w-4 h-4"></i>
+                            <span>Ücretsiz Kargo</span>
+                        </div>
+                    </div>
+
+                    <!-- Details Tabs -->
+                    <div class="border-t border-stone-200 pt-6">
+                        <div class="space-y-4">
+                            <details class="group" open>
+                                <summary class="flex items-center justify-between cursor-pointer list-none">
+                                    <span class="font-medium text-stone-800">Ürün Detayları</span>
+                                    <i data-lucide="chevron-down" class="w-5 h-5 text-stone-400 transition-transform group-open:rotate-180"></i>
+                                </summary>
+                                <div class="mt-4 text-sm text-stone-600 space-y-2">
+                                    <p>• %90 Polyamid, %10 Elastan</p>
+                                    <p>• Fransız danteli detayları</p>
+                                    <p>• Ayarlanabilir askılar</p>
+                                    <p>• Yumuşak dolgusu</p>
+                                    <p>• Elde yıkama önerilir</p>
+                                </div>
+                            </details>
+                            <details class="group">
+                                <summary class="flex items-center justify-between cursor-pointer list-none">
+                                    <span class="font-medium text-stone-800">Teslimat & İade</span>
+                                    <i data-lucide="chevron-down" class="w-5 h-5 text-stone-400 transition-transform group-open:rotate-180"></i>
+                                </summary>
+                                <div class="mt-4 text-sm text-stone-600">
+                                    <p>Siparişleriniz 24 saat içinde kargoya verilir. Gizli paketleme garantisiyle gönderilir. Hijyen koşulları nedeniyle denenmiş ürünlerde iade kabul edilmemektedir.</p>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reviews Section -->
+            <div class="mt-16 lg:mt-24 border-t border-stone-200 pt-12">
+                <h2 class="font-serif text-2xl font-medium text-stone-800 mb-8">Müşteri Yorumları (128)</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Review Summary -->
+                    <div class="lg:col-span-1">
+                        <div class="bg-stone-50 rounded-2xl p-6">
+                            <div class="text-center mb-6">
+                                <div class="text-5xl font-serif font-bold text-stone-800 mb-2">4.9</div>
+                                <div class="flex justify-center text-amber-400 mb-2">
+                                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                                </div>
+                                <p class="text-sm text-stone-500">128 onaylı yorum</p>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs w-8">5 ★</span>
+                                    <div class="flex-1 h-2 bg-stone-200 rounded-full overflow-hidden">
+                                        <div class="h-full bg-amber-400 rounded-full" style="width: 85%"></div>
+                                    </div>
+                                    <span class="text-xs w-8 text-right">85%</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs w-8">4 ★</span>
+                                    <div class="flex-1 h-2 bg-stone-200 rounded-full overflow-hidden">
+                                        <div class="h-full bg-amber-400 rounded-full" style="width: 10%"></div>
+                                    </div>
+                                    <span class="text-xs w-8 text-right">10%</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs w-8">3 ★</span>
+                                    <div class="flex-1 h-2 bg-stone-200 rounded-full overflow-hidden">
+                                        <div class="h-full bg-amber-400 rounded-full" style="width: 3%"></div>
+                                    </div>
+                                    <span class="text-xs w-8 text-right">3%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Review List -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <div class="border-b border-stone-100 pb-6">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 bg-rose-100 rounded-full flex items-center justify-center text-rose-600 font-medium">A</div>
+                                    <div>
+                                        <h4 class="font-medium text-stone-800">Ayşe K.</h4>
+                                        <p class="text-xs text-stone-500">2 gün önce</p>
+                                    </div>
+                                </div>
+                                <div class="flex text-amber-400">
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                </div>
+                            </div>
+                            <p class="text-stone-600 text-sm">Paketleme gerçekten çok özenliydi, kimse içeriğini anlamaz. Ürünün kalitesi de fotoğraflardaki gibi, çok memnun kaldım. Kesinlikle tavsiye ederim.</p>
+                        </div>
+
+                        <div class="border-b border-stone-100 pb-6">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class
